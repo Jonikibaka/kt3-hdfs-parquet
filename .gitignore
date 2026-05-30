@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Временные файлы
+*.tmp
+take_screenshots.py
+screenshots/
+data/*_normalized.csv
+
+# Отчёт (только скрипты и данные нужны для GitHub)
+*.docx
+*.pdf
+make_report.js

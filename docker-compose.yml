@@ -1,0 +1,29 @@
+version: "3"
+
+services:
+  namenode:
+    image: apache/hadoop:3
+    hostname: namenode
+    container_name: namenode
+    command: ["sh", "-c", "hdfs namenode -format -force -nonInteractive && hdfs namenode"]
+    ports:
+      - "9870:9870"
+      - "8020:8020"
+    environment:
+      HADOOP_HOME: /opt/hadoop
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - ./data:/data
+
+  datanode:
+    image: apache/hadoop:3
+    hostname: datanode
+    container_name: datanode
+    command: ["hdfs", "datanode"]
+    env_file:
+      - ./hadoop.env
+    depends_on:
+      - namenode
+    volumes:
+      - ./data:/data
